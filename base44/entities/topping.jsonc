@@ -1,0 +1,20 @@
+{
+  "name": "Topping",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Topping name"
+    },
+    "price": {
+      "type": "number",
+      "description": "Additional price in ILS"
+    },
+    "is_available": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the topping is currently available"
+    }
+  },
+  "required": ["name", "price"]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Pizza",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Pizza name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Pizza description"
+    },
+    "price": {
+      "type": "number",
+      "description": "Base price in ILS"
+    },
+    "image": {
+      "type": "string",
+      "format": "uri",
+      "description": "Pizza image URL"
+    },
+    "category": {
+      "type": "string",
+      "description": "Pizza category"
+    },
+    "is_popular": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the pizza is marked as popular"
+    },
+    "is_available": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the pizza is currently available"
+    },
+    "order": {
+      "type": "integer",
+      "default": 0,
+      "description": "Display order (lower number = shown first)"
+    }
+  },
+  "required": ["name", "price"]
+}

@@ -1,0 +1,76 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "customer_name": {
+      "type": "string",
+      "description": "Customer full name"
+    },
+    "customer_phone": {
+      "type": "string",
+      "description": "Customer phone number"
+    },
+    "customer_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Customer email (optional)"
+    },
+    "delivery_type": {
+      "type": "string",
+      "enum": ["delivery", "pickup"],
+      "description": "Delivery or pickup"
+    },
+    "address": {
+      "type": "string",
+      "description": "Delivery address"
+    },
+    "city": {
+      "type": "string",
+      "description": "Delivery city"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Order notes"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": ["cash", "credit_card"],
+      "description": "Payment method"
+    },
+    "items": {
+      "type": "array",
+      "description": "Ordered items",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pizza_id": { "type": "string" },
+          "pizza_name": { "type": "string" },
+          "quantity": { "type": "integer" },
+          "size": { "type": "string" },
+          "toppings": { "type": "array", "items": { "type": "string" } },
+          "topping_placement": { "type": "string" },
+          "item_price": { "type": "number" }
+        }
+      }
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "Subtotal before delivery fee"
+    },
+    "delivery_fee": {
+      "type": "number",
+      "description": "Delivery fee"
+    },
+    "total": {
+      "type": "number",
+      "description": "Total amount"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "preparing", "delivering", "completed", "cancelled"],
+      "default": "pending",
+      "description": "Order status"
+    }
+  },
+  "required": ["customer_name", "customer_phone", "items", "total", "status"]
+}
